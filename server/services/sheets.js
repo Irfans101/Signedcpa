@@ -27,14 +27,51 @@ function normalizePrivateKey(raw) {
   return key;
 }
 
-function getCredentials() {
-  const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim();
-  const key = normalizePrivateKey(process.env.GOOGLE_PRIVATE_KEY);
-  const sheetId = process.env.GOOGLE_SHEET_ID?.trim();
+function parseServiceAccountJson(raw) {
+  if (!raw) return null;
+  let text = String(raw).trim();
+  if (
+    (text.startsWith('"') && text.endsWith('"')) ||
+    (text.startsWith("'") && text.endsWith("'"))
+  ) {
+    text = text.slice(1, -1);
+  }
 
-  if (!email || !key || !sheetId) {
+  // Support base64-encoded JSON (avoids Vercel newline mangling)
+  if (!text.startsWith('{')) {
+    try {
+      text = Buffer.from(text, 'base64').toString('utf8').trim();
+    } catch {
+      return null;
+    }
+  }
+
+  try {
+    const json = JSON.parse(text);
+    const email = json.client_email;
+    const key = normalizePrivateKey(json.private_key);
+    if (!email || !key) return null;
+    return { email, key };
+  } catch {
     return null;
   }
+}
+
+function getCredentials() {
+  const sheetId = process.env.GOOGLE_SHEET_ID?.trim();
+  if (!sheetId) return null;
+
+  const fromJson = parseServiceAccountJson(
+    process.env.GOOGLE_SERVICE_ACCOUNT_JSON ||
+      process.env.GOOGLE_SERVICE_ACCOUNT_JSON_BASE64
+  );
+  if (fromJson) {
+    return { email: fromJson.email, key: fromJson.key, sheetId };
+  }
+
+  const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim();
+  const key = normalizePrivateKey(process.env.GOOGLE_PRIVATE_KEY);
+  if (!email || !key) return null;
 
   return { email, key, sheetId };
 }

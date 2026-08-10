@@ -32,10 +32,11 @@ npm run dev
 |------|--------|
 | `GOOGLE_SHEET_ID` | from sheet URL |
 | `GOOGLE_SHEET_RANGE` | `Sheet2!A:F` |
-| `GOOGLE_SERVICE_ACCOUNT_EMAIL` | service account email |
-| `GOOGLE_PRIVATE_KEY` | full private key (with `\n`) |
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | entire contents of your `signedleads-*.json` file |
 
-5. Deploy  
+Paste the JSON as one block (including `{` … `}`). You can remove the old `GOOGLE_PRIVATE_KEY` / email vars.
+
+5. Deploy (redeploy after changing env vars)
 
 Do **not** set `VITE_API_URL` on Vercel (the app will call `/api/leaderboard` on the same domain).
 
