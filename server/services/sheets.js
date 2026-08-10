@@ -3,10 +3,34 @@ const sampleData = require('../data/sampleData');
 
 let cached = null;
 
+/** Normalize private key from .env / Vercel (quotes, escaped newlines, CRLF). */
+function normalizePrivateKey(raw) {
+  if (!raw) return null;
+  let key = String(raw).trim();
+
+  // Strip wrapping quotes from Vercel / copy-paste
+  if (
+    (key.startsWith('"') && key.endsWith('"')) ||
+    (key.startsWith("'") && key.endsWith("'"))
+  ) {
+    key = key.slice(1, -1);
+  }
+
+  key = key
+    .replace(/\\n/g, '\n')
+    .replace(/\\r/g, '')
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n')
+    .trim();
+
+  if (!key.includes('BEGIN PRIVATE KEY')) return null;
+  return key;
+}
+
 function getCredentials() {
-  const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
-  const key = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n');
-  const sheetId = process.env.GOOGLE_SHEET_ID;
+  const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim();
+  const key = normalizePrivateKey(process.env.GOOGLE_PRIVATE_KEY);
+  const sheetId = process.env.GOOGLE_SHEET_ID?.trim();
 
   if (!email || !key || !sheetId) {
     return null;
