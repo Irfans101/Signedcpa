@@ -1,0 +1,50 @@
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #000510;
+}
+
+.ambient__photo {
+  position: absolute;
+  inset: 0;
+  background:
+    url('/stage-bg.png') center center / cover no-repeat,
+    url('/leaderboard-bg.png') center center / cover no-repeat;
+  transform: scale(1.02);
+  filter: saturate(1.08) contrast(1.05);
+}
+
+.ambient__tint {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 8, 24, 0.15) 0%, rgba(0, 5, 16, 0.35) 55%, rgba(0, 4, 12, 0.55) 100%),
+    radial-gradient(ellipse 70% 50% at 50% 18%, rgba(255, 190, 40, 0.08), transparent 60%);
+}
+
+.ambient__glow-top {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(900px, 90vw);
+  height: 220px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 210, 80, 0.22) 0%,
+    rgba(255, 170, 40, 0.08) 40%,
+    transparent 70%
+  );
+  filter: blur(8px);
+}
+
+.ambient__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 45%, rgba(0, 2, 10, 0.72) 100%),
+    linear-gradient(90deg, rgba(0, 4, 14, 0.5), transparent 14%, transparent 86%, rgba(0, 4, 14, 0.5));
+}

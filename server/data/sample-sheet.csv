@@ -1,0 +1,19 @@
+/**
+ * Sample Google Sheet CSV — import into a sheet named "Leaderboard"
+ * File → Import → Upload this CSV, or paste the header + rows.
+ *
+ * Columns:
+ * Agent Name | Grand Total | D3 Retainer | CPA Signed | Evaluation Total | Initials
+ */
+Agent Name,Grand Total,D3 Retainer,CPA Signed,Evaluation Total,Initials
+Mubeen,94,2 Signed,1 CPA Signed,88,MK
+Muazzam,91,2 Signed,1 CPA Signed,85,MZ
+Noman,89,1 Signed,1 Pending,82,NM
+Ayesha,86,2 Signed,1 CPA Signed,80,AK
+Hassan,84,1 Signed,1 CPA Signed,78,HR
+Sana,81,1 Signed,1 Pending,76,SM
+Bilal,79,2 Signed,1 CPA Signed,74,BA
+Fatima,76,1 Signed,1 Pending,71,FZ
+Usman,73,1 Signed,1 CPA Signed,69,UK
+Iqra,70,1 Signed,1 Pending,66,IN
+Zain,67,1 Signed,1 Pending,63,ZA

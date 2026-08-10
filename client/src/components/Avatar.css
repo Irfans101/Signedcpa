@@ -1,0 +1,38 @@
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #1a2f5c, #061028 72%);
+  border: 1.5px solid #ffd700;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 0 12px rgba(255, 215, 0, 0.3);
+}
+
+.avatar--tier-1 {
+  border-color: #ffd700;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 0 16px rgba(255, 215, 0, 0.55);
+}
+
+.avatar--tier-2 {
+  border-color: #c8d0dc;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 0 12px rgba(200, 210, 220, 0.4);
+}
+
+.avatar--tier-3 {
+  border-color: #cd7f32;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 0 12px rgba(205, 127, 50, 0.4);
+}

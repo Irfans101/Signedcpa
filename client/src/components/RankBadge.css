@@ -1,0 +1,59 @@
+.rank-badge {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.rank-badge--plain {
+  /* Same box as laurel badges so avatars/names stay vertically aligned */
+  width: 42px;
+  height: 42px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.02em;
+}
+
+.rank-badge__laurel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.4));
+}
+
+.rank-badge--silver .rank-badge__laurel {
+  filter: drop-shadow(0 0 5px rgba(200, 210, 220, 0.4));
+}
+
+.rank-badge--bronze .rank-badge__laurel {
+  filter: drop-shadow(0 0 5px rgba(205, 127, 50, 0.4));
+}
+
+.rank-badge__num {
+  position: relative;
+  z-index: 1;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rank-badge--gold .rank-badge__num {
+  background: linear-gradient(180deg, #fff8c8, #ffd700);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rank-badge--silver .rank-badge__num {
+  color: #e8edf5;
+  text-shadow: 0 0 6px rgba(200, 210, 220, 0.5);
+}
+
+.rank-badge--bronze .rank-badge__num {
+  color: #e8a86a;
+  text-shadow: 0 0 6px rgba(205, 127, 50, 0.45);
+}

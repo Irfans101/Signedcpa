@@ -1,0 +1,27 @@
+.lb-title {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: min(720px, 72vw);
+  margin: -4px auto 0;
+  filter: drop-shadow(0 0 28px rgba(255, 170, 30, 0.4)) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7));
+}
+
+.lb-title__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  animation: titleShine 5.5s ease-in-out infinite;
+}
+
+@keyframes titleShine {
+  0%,
+  100% {
+    filter: brightness(1) contrast(1.02);
+  }
+  50% {
+    filter: brightness(1.1) contrast(1.05);
+  }
+}

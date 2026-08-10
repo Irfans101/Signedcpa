@@ -1,0 +1,13 @@
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.env
+**/.env
+*.log
+.DS_Store
+credentials.json
+*-key.json
+signedleads-*.json
+*service-account*.json
+.vercel
