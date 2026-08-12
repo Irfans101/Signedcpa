@@ -1,7 +1,10 @@
 .rank-badge {
   position: relative;
-  width: 42px;
-  height: 42px;
+  width: 100%;
+  height: 100%;
+  max-width: 48px;
+  max-height: 48px;
+  aspect-ratio: 1;
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -9,9 +12,12 @@
 
 .rank-badge--plain {
   /* Same box as laurel badges so avatars/names stay vertically aligned */
-  width: 42px;
-  height: 42px;
-  font-size: 0.95rem;
+  width: 100%;
+  height: 100%;
+  max-width: 48px;
+  max-height: 48px;
+  aspect-ratio: 1;
+  font-size: inherit;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.9);
   letter-spacing: 0.02em;

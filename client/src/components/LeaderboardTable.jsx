@@ -13,11 +13,10 @@ const COLUMNS = [
 
 export default function LeaderboardTable({ agents = [] }) {
   const rows = Array.isArray(agents) ? agents : [];
-  const fitMode = rows.length > 0 && rows.length <= 14;
 
   return (
     <div
-      className={`lb-grid ${fitMode ? 'lb-grid--fit' : 'lb-grid--scroll'}`}
+      className="lb-grid"
       style={{ '--rows': Math.max(rows.length, 1) }}
     >
       <div className="lb-grid__head">
@@ -68,11 +67,15 @@ export default function LeaderboardTable({ agents = [] }) {
               <div className="lb-grid__cell">
                 <span className="lb-metric">{agent.grandTotal ?? 0}</span>
               </div>
-              <div className="lb-grid__cell lb-grid__cell--text">
-                {agent.d3Retainer || '—'}
+              <div className="lb-grid__cell">
+                <span className="lb-metric lb-metric--text" title={agent.d3Retainer || '—'}>
+                  {agent.d3Retainer || '—'}
+                </span>
               </div>
-              <div className="lb-grid__cell lb-grid__cell--text">
-                {agent.cpaSigned || '—'}
+              <div className="lb-grid__cell">
+                <span className="lb-metric lb-metric--text" title={agent.cpaSigned || '—'}>
+                  {agent.cpaSigned || '—'}
+                </span>
               </div>
               <div className="lb-grid__cell">
                 <span className="lb-metric">{agent.evaluationTotal ?? 0}</span>

@@ -148,7 +148,8 @@ function mapRows(rows) {
       seen.add(key);
       return true;
     })
-    .sort((a, b) => b.grandTotal - a.grandTotal || b.evaluationTotal - a.evaluationTotal)
+    // Rank by Evaluation Total (highest first); tie-break by Grand Total
+    .sort((a, b) => b.evaluationTotal - a.evaluationTotal || b.grandTotal - a.grandTotal)
     .map((agent, index) => ({ ...agent, rank: index + 1 }));
 
   if (!agents.length) return null;
